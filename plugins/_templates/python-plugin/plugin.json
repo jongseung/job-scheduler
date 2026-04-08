@@ -1,0 +1,23 @@
+{
+  "name": "my-python-plugin",
+  "version": "1.0.0",
+  "description": "나의 커스텀 Python 플러그인",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "title": "URL",
+        "description": "요청할 URL"
+      },
+      "output_path": {
+        "type": "string",
+        "title": "출력 경로",
+        "description": "결과를 저장할 파일 경로"
+      }
+    },
+    "required": ["url"]
+  }
+}

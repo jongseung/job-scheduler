@@ -1,0 +1,42 @@
+{
+  "name": "excel-writer",
+  "version": "1.0.0",
+  "description": "Writes JSON row data from a previous workflow step into an Excel (.xlsx) file.",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "output_path": {
+        "type": "string",
+        "title": "Output Path",
+        "description": "Absolute file path where the .xlsx file will be written."
+      },
+      "sheets": {
+        "type": "array",
+        "title": "Sheet Definitions",
+        "description": "List of sheets to create in the workbook.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "title": "Sheet Name"
+            },
+            "data_key": {
+              "type": "string",
+              "title": "Data Key",
+              "description": "Key in the input data dict whose value is the row array for this sheet. Defaults to 'rows'."
+            }
+          }
+        }
+      },
+      "template_path": {
+        "type": "string",
+        "title": "Template Path",
+        "description": "Optional path to an existing .xlsx file to use as a template."
+      }
+    },
+    "required": ["output_path", "sheets"]
+  }
+}

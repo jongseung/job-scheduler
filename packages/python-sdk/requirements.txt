@@ -1,0 +1,8 @@
+# Core SDK has no dependencies — it only uses stdlib (json, sys)
+# Plugin-specific dependencies are installed per-plugin:
+# pip install impyla        # for Impala queries
+# pip install pymssql       # for MSSQL queries
+# pip install pymysql       # for MySQL queries
+# pip install openpyxl      # for Excel read/write
+# pip install requests      # for HTTP scraping
+# pip install beautifulsoup4 # for HTML parsing

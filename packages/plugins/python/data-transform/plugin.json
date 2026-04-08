@@ -1,0 +1,23 @@
+{
+  "name": "data-transform",
+  "version": "1.0.0",
+  "description": "데이터 전처리: 필터링, 매핑, 집계, 정렬, 중복 제거 등",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "operations": {
+        "type": "array",
+        "title": "Operations",
+        "description": "순서대로 실행할 전처리 작업 목록 (JSON 배열)"
+      },
+      "operations_json": {
+        "type": "string",
+        "title": "Operations (JSON)",
+        "description": "전처리 작업을 JSON 문자열로 입력. 예: [{\"type\":\"filter\",\"field\":\"score\",\"op\":\">\",\"value\":\"100\"}]"
+      }
+    },
+    "required": []
+  }
+}

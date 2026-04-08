@@ -1,0 +1,47 @@
+{
+  "name": "job-scheduler-v2",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm-run-all build:core build:parallel",
+    "build:core": "npm -w @job-scheduler/core run build",
+    "build:parallel": "npm-run-all --parallel build:server build:plugins build:dashboard",
+    "build:server": "npm -w @job-scheduler/server run build",
+    "build:dashboard": "npm -w @job-scheduler/dashboard run build",
+    "build:plugins": "npm -w @job-scheduler/plugins run build",
+    "predev": "node scripts/kill-ports.js",
+    "dev": "node scripts/dev.js",
+    "dev:server": "npm -w @job-scheduler/server run dev",
+    "dev:dashboard": "npm -w @job-scheduler/dashboard run dev",
+    "start": "npm run predev && npm run build && node packages/server/dist/index.js",
+    "test": "npm-run-all test:core test:server test:plugins",
+    "test:core": "npm -w @job-scheduler/core run test",
+    "test:server": "npm -w @job-scheduler/server run test",
+    "test:plugins": "npm -w @job-scheduler/plugins run test",
+    "lint": "eslint packages/*/src --ext .ts,.tsx",
+    "lint:fix": "eslint packages/*/src --ext .ts,.tsx --fix",
+    "format": "prettier --write \"packages/*/src/**/*.{ts,tsx}\"",
+    "clean": "npm-run-all --parallel clean:*",
+    "clean:core": "npm -w @job-scheduler/core run clean",
+    "clean:server": "npm -w @job-scheduler/server run clean",
+    "clean:dashboard": "npm -w @job-scheduler/dashboard run clean",
+    "clean:plugins": "npm -w @job-scheduler/plugins run clean"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@typescript-eslint/eslint-plugin": "^7.13.0",
+    "@typescript-eslint/parser": "^7.13.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.0",
+    "npm-run-all": "^4.1.5",
+    "playwright": "^1.59.1",
+    "prettier": "^3.3.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

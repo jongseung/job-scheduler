@@ -1,0 +1,16 @@
+{
+  "port": 3000,
+  "host": "0.0.0.0",
+  "workerPoolSize": 10,
+  "workerRecycleAfter": 100,
+  "workerMemoryLimitMB": 512,
+  "jobQueueMaxDepth": 100,
+  "dataDir": "./data",
+  "logRetentionDays": 30,
+  "dataRetentionDays": 7,
+  "apiKey": "",
+  "notificationApiUrl": "",
+  "scheduler": {
+    "missedJobDetection": true
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "conditional",
+  "version": "1.0.0",
+  "description": "조건 분기: 이전 스텝 결과를 기반으로 조건을 평가하고 다음 스텝 실행 여부를 제어",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "condition": {
+        "type": "string",
+        "title": "Condition",
+        "description": "조건식 (예: row_count > 0, status == 'ok', field_exists('title'))"
+      },
+      "on_true_message": {
+        "type": "string",
+        "title": "True Message",
+        "description": "조건 만족 시 로그 메시지",
+        "default": "Condition met - proceeding"
+      },
+      "on_false_action": {
+        "type": "string",
+        "title": "False Action",
+        "description": "조건 불만족 시 동작",
+        "enum": ["skip", "fail", "warn"],
+        "default": "fail"
+      }
+    },
+    "required": ["condition"]
+  }
+}

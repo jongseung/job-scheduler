@@ -1,0 +1,27 @@
+{
+  "name": "pg-query",
+  "version": "1.0.0",
+  "description": "Execute SQL queries against PostgreSQL databases",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "connection_string": {
+        "type": "string",
+        "title": "Connection String",
+        "description": "PostgreSQL connection string (e.g. postgresql://user:pass@host:5432/dbname)"
+      },
+      "query": {
+        "type": "string",
+        "title": "SQL Query"
+      },
+      "query_params": {
+        "type": "object",
+        "title": "Query Parameters",
+        "description": "Named parameters (optional)"
+      }
+    },
+    "required": ["connection_string", "query"]
+  }
+}

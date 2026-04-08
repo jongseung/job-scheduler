@@ -1,0 +1,35 @@
+{
+  "name": "csv-reader",
+  "version": "1.0.0",
+  "description": "Read CSV/TSV files and output as structured data",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "file_path": {
+        "type": "string",
+        "title": "File Path",
+        "description": "Path to CSV/TSV file"
+      },
+      "delimiter": {
+        "type": "string",
+        "title": "Delimiter",
+        "default": ",",
+        "enum": [",", "\t", ";", "|"]
+      },
+      "encoding": {
+        "type": "string",
+        "title": "Encoding",
+        "default": "utf-8"
+      },
+      "max_rows": {
+        "type": "number",
+        "title": "Max Rows",
+        "description": "Limit rows read (0 = all)",
+        "default": 0
+      }
+    },
+    "required": ["file_path"]
+  }
+}

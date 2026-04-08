@@ -1,0 +1,34 @@
+{
+  "name": "db-query",
+  "version": "1.0.0",
+  "description": "Executes a SQL query against MSSQL, MySQL, or Impala and returns rows.",
+  "runtime": "python",
+  "entrypoint": "main.py",
+  "parameterSchema": {
+    "type": "object",
+    "properties": {
+      "db_type": {
+        "type": "string",
+        "title": "Database Type",
+        "description": "The database engine to connect to.",
+        "enum": ["mssql", "mysql", "impala"]
+      },
+      "connection_string": {
+        "type": "string",
+        "title": "Connection String",
+        "description": "Database connection string or DSN."
+      },
+      "query": {
+        "type": "string",
+        "title": "SQL Query",
+        "description": "The SQL query to execute."
+      },
+      "query_params": {
+        "type": "object",
+        "title": "Query Parameters",
+        "description": "Named parameters to bind to the query (optional)."
+      }
+    },
+    "required": ["db_type", "connection_string", "query"]
+  }
+}
